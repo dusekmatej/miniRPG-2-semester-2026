@@ -5,7 +5,7 @@
         <UseSystemDrawing>true</UseSystemDrawing>
         <PlatformTarget>x64</PlatformTarget>
         <OutputType>WinExe</OutputType>
-        <TargetFramework>net10.0-windows</TargetFramework>
+        <TargetFramework>net9.0-windows</TargetFramework>
         <Nullable>enable</Nullable>
         <UseWindowsForms>true</UseWindowsForms>
         <ImplicitUsings>enable</ImplicitUsings>
@@ -528,6 +528,10 @@
         <Folder Include="Art\Character\"/>
         <Folder Include="Art\Terrain\Items\Potions\" />
         <Folder Include="Art\Terrain\Objects\Chests\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Shared\Shared.csproj" />
     </ItemGroup>
 
 </Project>

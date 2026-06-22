@@ -10,5 +10,6 @@ public class SkillObject
     public float BaseExperience = 8f;
     public float Exponent = 1.5f;
 
-    public int NextLevelExperience => (int)MathF.Floor(BaseExperience * MathF.Pow(Level, Exponent));
+    public int NextLevelExperience => (int)MathF.Floor
+        (BaseExperience * MathF.Pow(Level, Exponent));
 }

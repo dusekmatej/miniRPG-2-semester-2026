@@ -28,9 +28,10 @@ public class PerlinNoise
 
     public float Sample(float x, float y)
     {
-        int xi = (int)MathF.Floor(x) & 255;
+        int xi = (int)MathF.Floor(x) & 255; // Keep value under 255
         int yi = (int)MathF.Floor(y) & 255;
 
+        // Local position in field 
         float xf = x - MathF.Floor(x);
         float yf = y - MathF.Floor(y);
 
@@ -58,18 +59,18 @@ public class PerlinNoise
         return Math.Clamp((result + 0.7f) / 1.4f, 0f, 1f);
     }
 
-    // Octaves = více vrstev šumu přes sebe → přirozenější terén
+    // Octaves = více vrstev šumu přes sebe pro přirozenější terén
     public float SampleOctaves(float x, float y, int octaves, float persistence, float lacunarity)
     {
-        float value     = 0f;
+        float value = 0f;
         float amplitude = 1f;
         float frequency = 1f;
-        float maxValue  = 0f;
+        float maxValue = 0f;
 
         for (int i = 0; i < octaves; i++)
         {
-            value     += Sample(x * frequency, y * frequency) * amplitude;
-            maxValue  += amplitude;
+            value += Sample(x * frequency, y * frequency) * amplitude;
+            maxValue += amplitude;
             amplitude *= persistence;
             frequency *= lacunarity;
         }
@@ -77,12 +78,14 @@ public class PerlinNoise
         return value / maxValue;
     }
 
+    // Tells how much the gradient vector is aimed in direction for example when they are kolmo then it is 0
     private static float Dot(Vector2 g, float x, float y) => g.X * x + g.Y * y;
     private static float Fade(float t) => t * t * t * (t * (t * 6 - 15) + 10);
     private static float Lerp(float a, float b, float t) => a + t * (b - a);
 
     private static int[] GeneratePermutation(int seed)
     {
+        // Random numbers 0-255 pseudo
         Random rand = new Random(seed);
         int[] p = new int[256];
 

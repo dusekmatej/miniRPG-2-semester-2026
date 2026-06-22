@@ -7,9 +7,11 @@ namespace miniRPG.GameEngine.System;
 public class EnemyWaveSystem
 {
     private float _timeSinceLastWave;
-    private readonly float _waveInterval = 300f; // 5 minutes
+    /*private readonly float _waveInterval = 300f;*/ // 5 minutes
+    private readonly float _waveInterval = 40f;
 
     private int _currentWave;
+    private bool waveSpawned = false;
     private readonly Random _random = new();
 
     public void Update(World world, float deltaTime)
@@ -21,7 +23,11 @@ public class EnemyWaveSystem
             _timeSinceLastWave = 0f;
             _currentWave++;
 
-            SpawnWave(world);
+            if (!waveSpawned)
+            {
+                SpawnWave(world);
+                waveSpawned           = true;
+            }
             world.EventBus.Post(new EnemyWaveEvent(_currentWave));
         }
     }

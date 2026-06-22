@@ -11,6 +11,19 @@ Tento projekt je pololetní práce na střední škole kybernetiky. Vyvíjeno ve
 2. Ujistěte se, že máte nainstalované SDK pro `.NET 10.0-windows`.
 3. Sestavte a spusťte projekt (klávesa `F5` nebo `shift + F10` - zaleží na editoru).
 
+### Performance tracking / benchmark
+Hra po spuštění automaticky sbírá výkonové údaje po výchozí dobu `15s` a ukládá je do JSON souboru:
+
+`performance/log_yyyy_mm_dd.json`
+
+Pokud chcete změnit délku měření, spusťte aplikaci s parametrem:
+
+```powershell
+dotnet run --project miniRPG -- --perf-seconds=30
+```
+
+V logu jsou uložené statistiky jako FPS, čas update/render, procesorové využití, paměť, GC kolekce a další údaje z procesu hry.
+
 ### Ovládání
 - **Pohyb:** `W`, `A`, `S`, `D`
 - **Interakce (Těžba/Boj/Truhly/Dialog):** `E` (všeobecná klávesa pro akci s nejbližším objektem – skály, stromy, nepřátelé, truhly)

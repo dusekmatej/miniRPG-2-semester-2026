@@ -1,0 +1,5 @@
+@Api_HostAddress = http://localhost:7177
+
+GET {{Api_HostAddress}}/handshake/get
+Accept: application/json
+###

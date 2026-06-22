@@ -24,7 +24,6 @@ public class InventoryInteractionSystem
             if (!e.HasComponent<InventoryComponent>() )
                 continue;
             
-
             var inventoryComp = e.GetComponent<InventoryComponent>();
             
             var hotbarComp = e.GetComponent<HotbarComponent>();
